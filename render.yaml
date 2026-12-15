@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: devin-account-planner
+    name: devin-midwest-account-planner
     runtime: docker
     plan: free
     healthCheckPath: /api/meta
