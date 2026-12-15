@@ -80,7 +80,7 @@ pre.email{white-space:pre-wrap;font:14px/1.6 var(--font);background:#fafbfc;bord
 .phase{border-top:3px solid var(--accent);padding-top:10px}
 .heat td{padding:6px;text-align:center;font-size:12px;border:1px solid #fff}
 .heat td.name{text-align:left;white-space:nowrap;font-size:13px;padding:6px 10px}
-.heat th{writing-mode:vertical-rl;transform:rotate(180deg);height:180px;text-transform:none;font-size:12px;letter-spacing:0;cursor:default;padding:6px}
+.heat th{writing-mode:vertical-rl;transform:rotate(180deg);height:250px;text-transform:none;font-size:12px;letter-spacing:0;cursor:default;padding:6px}
 .empty{padding:40px;text-align:center;color:var(--text-muted)}
 .jobbar{display:grid;grid-template-columns:150px 1fr 50px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
 .notice{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}

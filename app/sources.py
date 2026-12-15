@@ -232,6 +232,12 @@ def jobs_profile(company, force=False):
                 seen.add(t)
                 out["postings"].append({"title": t, "location": p.get("locationsText", ""), "posted": p.get("postedOn", ""),
                                         "category": key, "url": board + p.get("externalPath", "")})
+    # Workday falls back to returning every posting when a keyword query doesn't parse; drop those categories.
+    total_all = out["counts"].get("all", 0)
+    bad = {k for k, v in out["counts"].items() if k != "all" and total_all >= 50 and v >= 0.9 * total_all}
+    for k in bad:
+        del out["counts"][k]
+    out["postings"] = [p for p in out["postings"] if p["category"] not in bad]
     return out
 
 

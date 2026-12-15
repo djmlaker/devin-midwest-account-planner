@@ -29,7 +29,7 @@ COMPANIES = [
     dict(id="adm", name="Archer Daniels Midland", state="IL", hq="Chicago, IL", rank=58, ticker="ADM", cik=7084, industry="Agriculture & food processing"),
     dict(id="all", name="Allstate", state="IL", hq="Northbrook, IL", rank=64, ticker="ALL", cik=899051, industry="Insurance", workday=("allstate", "wd5", "allstate_careers")),
     dict(id="abbv", name="AbbVie", state="IL", hq="North Chicago, IL", rank=77, ticker="ABBV", cik=1551152, industry="Pharmaceuticals"),
-    dict(id="ual", name="United Airlines", state="IL", hq="Chicago, IL", rank=81, ticker="UAL", cik=100517, industry="Airlines", workday=("uaa", "wd12", "EXT")),
+    dict(id="ual", name="United Airlines", state="IL", hq="Chicago, IL", rank=81, ticker="UAL", cik=100517, industry="Airlines"),
     dict(id="de", name="Deere & Company", state="IL", hq="Moline, IL", rank=102, ticker="DE", cik=315189, industry="Industrial machinery"),
     dict(id="abt", name="Abbott Laboratories", state="IL", hq="Abbott Park, IL", rank=107, ticker="ABT", cik=1800, industry="Medical technology", workday=("abbott", "wd5", "abbottcareers")),
     dict(id="usfd", name="US Foods", state="IL", hq="Rosemont, IL", rank=121, ticker="USFD", cik=1665918, industry="Food distribution", workday=("usfoods", "wd1", "usfoodscareersExternal")),
