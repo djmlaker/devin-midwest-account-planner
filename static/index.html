@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devin Account Planner — Midwest Fortune 500</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">Devin Account Planner<span>Fortune 500 · MN · IL · WI · IA</span></a>
+  <nav>
+    <a href="#/" data-nav="accounts">Ranked accounts</a>
+    <a href="#/heatmap" data-nav="heatmap">Initiative heatmap</a>
+    <a href="#/method" data-nav="method">Methodology</a>
+  </nav>
+  <div class="refresh">
+    <span id="refreshed" class="muted"></span>
+    <button id="refreshBtn" class="btn">Refresh data</button>
+  </div>
+</header>
+<div id="statusBar" class="statusbar" hidden></div>
+<main id="view"></main>
+<footer class="foot">
+  Built from public SEC EDGAR filings (10-K, 10-Q, 8-K earnings), XBRL financials, public careers sites and news.
+  Signals are heuristics — validate before outreach. ·
+  <a href="https://app.devin.ai/sessions/344022b7a57844658ffe630668f9d7d1" target="_blank" rel="noopener">Request changes</a>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
