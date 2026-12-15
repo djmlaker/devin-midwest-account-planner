@@ -85,3 +85,4 @@ pre.email{white-space:pre-wrap;font:14px/1.6 var(--font);background:#fafbfc;bord
 .jobbar{display:grid;grid-template-columns:150px 1fr 50px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
 .notice{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
 @media (max-width:640px){main,.topbar{padding-left:14px;padding-right:14px}.brk,.jobbar{grid-template-columns:110px 1fr 40px}.hide-sm{display:none}}
+[hidden]{display:none!important}
