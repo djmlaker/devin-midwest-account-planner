@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: devin-account-planner
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/meta
+    envVars:
+      - key: SEC_USER_AGENT
+        value: "Devin Account Planner research@cognition.ai"
+      - key: REFRESH_HOURS
+        value: "24"
