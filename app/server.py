@@ -20,6 +20,8 @@ from .taxonomy import PERSONAS, THEMES, USE_CASES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC = os.path.join(ROOT, "static")
 REFRESH_HOURS = float(os.environ.get("REFRESH_HOURS", "24"))
+ALLOW_REFRESH = os.environ.get("ALLOW_REFRESH", "1") == "1"
+INGEST_WORKERS = int(os.environ.get("INGEST_WORKERS", "4"))
 THEME_RX = {k: re.compile(v["kw"], re.I) for k, v in THEMES.items()}
 
 
@@ -72,6 +74,7 @@ def meta():
         states={"MN": "Minnesota", "IL": "Illinois", "WI": "Wisconsin", "IA": "Iowa"},
         universe=len(COMPANIES),
         refresh_hours=REFRESH_HOURS,
+        allow_refresh=ALLOW_REFRESH,
     )
 
 
@@ -101,10 +104,12 @@ class RefreshReq(BaseModel):
 
 @app.post("/api/refresh")
 def refresh(req: RefreshReq, bg: BackgroundTasks):
+    if not ALLOW_REFRESH:
+        raise HTTPException(403, "Manual refresh is disabled on this deployment; data refreshes automatically.")
     if ingest.STATUS["running"]:
         return {"started": False, "reason": "A refresh is already running"}
     ids = [i for i in (req.ids or []) if i in BY_ID] or None
-    bg.add_task(ingest.run, ids, req.force)
+    bg.add_task(ingest.run, ids, req.force, INGEST_WORKERS)
     return {"started": True}
 
 
@@ -115,7 +120,7 @@ def _scheduler():
         ts = s.get("generated_at")
         age = (datetime.now(timezone.utc) - datetime.fromisoformat(ts)).total_seconds() / 3600 if ts else 1e9
         if REFRESH_HOURS > 0 and age >= REFRESH_HOURS and not ingest.STATUS["running"]:
-            ingest.run(force=True)
+            ingest.run(force=True, workers=INGEST_WORKERS)
 
 
 @app.get("/")

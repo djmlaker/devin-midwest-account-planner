@@ -18,6 +18,7 @@ async function api(path, opts) {
 
 async function loadSummary() {
   [state.summary, state.meta] = await Promise.all([api("/api/summary"), state.meta ? state.meta : api("/api/meta")]);
+  $("#refreshBtn").hidden = !state.meta.allow_refresh;
   const g = state.summary.generated_at;
   $("#refreshed").textContent = g ? `Updated ${new Date(g).toLocaleString()}` : "No data yet";
 }
@@ -129,14 +130,14 @@ async function renderAccount(id) {
         <div><div class="ring">${s.score.toFixed(1)}</div><div class="muted small">Devin score</div></div>
         <div><span class="tier ${tierCls(s.tier)}">${s.tier}</span><div class="muted small" style="margin-top:6px">Rank ${s.rank} of ${a.universe}</div></div>
         <a class="btn" href="/api/accounts/${id}/plan.md">Export plan (.md)</a>
-        <button class="btn" id="reAcct">Refresh account</button>
+        ${state.meta.allow_refresh ? `<button class="btn" id="reAcct">Refresh account</button>` : ""}
       </div>
     </div>
     <div class="tabs" id="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${state.tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
     <div id="tabBody"></div>`;
   const draw = () => { $("#tabBody").innerHTML = TABS[state.tab](a); bindTab(a); };
   $("#tabs").onclick = e => { const t = e.target.dataset.t; if (!t) return; state.tab = t; document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); draw(); };
-  $("#reAcct").onclick = () => startRefresh([id]);
+  if ($("#reAcct")) $("#reAcct").onclick = () => startRefresh([id]);
   draw();
 }
 
